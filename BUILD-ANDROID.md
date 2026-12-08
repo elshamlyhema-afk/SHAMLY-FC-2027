@@ -1,13 +1,19 @@
 # Android APK build — final setup
 
-The repository is prepared for a Unity 6 Android build. GitHub Actions cannot legally activate Unity without a license supplied by the repository owner.
+The Unity 6 project and GitHub Actions build workflow are prepared. The remaining blocker is Unity licensing: GitHub's build runner must be activated with the project owner's Unity license. Never send your Unity password or license file to ChatGPT.
 
-## One-time owner action
-1. Create or use a Unity account and obtain the Unity Personal license activation file for the build runner, following the GameCI Unity license instructions.
-2. In this GitHub repository, open **Settings → Secrets and variables → Actions → New repository secret**.
-3. Add a secret named **UNITY_LICENSE** and paste the complete license contents.
-4. Open **Actions → Build SHAMLY FC Android APK → Run workflow**.
-5. When the run finishes, open its summary and download the **SHAMLY-FC-2027-APK** artifact.
+## One-time license setup (Unity Personal)
+1. On a computer with Unity Hub, sign in to your Unity account.
+2. In Unity Hub, open Preferences/Settings → Licenses → Add → Get a free Personal license. Complete activation so Unity creates the `.ulf` license file.
+3. In this GitHub repository, open **Settings → Secrets and variables → Actions**.
+4. Add these three repository secrets:
+   - `UNITY_LICENSE`: the complete contents of the `.ulf` license file.
+   - `UNITY_EMAIL`: your Unity account email.
+   - `UNITY_PASSWORD`: your Unity account password.
+5. Open **Actions → Build SHAMLY FC Android APK → Run workflow**.
+6. When the run finishes successfully, open its summary and download the **SHAMLY-FC-2027-APK** artifact.
+
+GameCI's current Personal-license guidance requires a license activated through Unity Hub and the Unity account credentials as GitHub secrets. Do not paste credentials into a chat or commit them into the repository.
 
 ## What the first build contains
 The first APK is a playable prototype foundation: a placeholder football pitch, controllable player capsule, ball physics, touch joystick, shoot/pass/sprint buttons, follow camera, and career attribute/training/save code.
