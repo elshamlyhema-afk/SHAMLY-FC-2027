@@ -37,6 +37,6 @@ namespace ShamlyFC.Gameplay
             return true;
         }
         public void OnPointerDown(PointerEventData eventData) { Pressed = true; }
-        public void OnPointerUp(PointerEventData eventData) { }
+        public void OnPointerUp(PointerEventData eventData) { Pressed = false; }
     }
 }
